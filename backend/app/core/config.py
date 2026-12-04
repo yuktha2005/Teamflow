@@ -46,6 +46,18 @@ class Settings(BaseSettings):
     SEED_ADMIN_EMAIL: str = "admin@teamflow.app"
     SEED_ADMIN_PASSWORD: str | None = None
 
+    @field_validator("DATABASE_URL", "TEST_DATABASE_URL", mode="before")
+    @classmethod
+    def normalize_database_url(cls, value: str | None) -> str | None:
+        if not value or not isinstance(value, str):
+            return value
+        trimmed = value.strip()
+        if trimmed.startswith("postgres://"):
+            return "postgresql+psycopg://" + trimmed[len("postgres://") :]
+        if trimmed.startswith("postgresql://"):
+            return "postgresql+psycopg://" + trimmed[len("postgresql://") :]
+        return trimmed
+
     @field_validator("COOKIE_SAMESITE")
     @classmethod
     def validate_samesite(cls, value: str) -> str:
