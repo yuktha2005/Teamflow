@@ -1,2 +1,2 @@
 *.sh text eol=lf
-
+video_demo/*.mp4 filter=lfs diff=lfs merge=lfs -text
