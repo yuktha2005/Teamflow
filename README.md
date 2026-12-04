@@ -277,7 +277,6 @@ app/tests/test_workflow_comments_dashboard.py::test_task_workflow_review_comment
 | Developer Dashboard | ![Developer Dashboard](screenshots/09-developer-dashboard.png) |
 | Task Detail, Comments & Timeline | ![Task Detail](screenshots/10-task-detail.png) |
 
-See [docs/demo-script.md](docs/demo-script.md) for the live demonstration walkthrough.
 
 ## 22. Future Enhancements
 
